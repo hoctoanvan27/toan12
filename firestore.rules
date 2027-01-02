@@ -61,6 +61,31 @@ service cloud.firestore {
         && request.resource.data.get('van', 0) is number && request.resource.data.get('sl', 0) is int;
       allow delete: if dangXoa(u) || laAdmin();
     }
+    // Yêu cầu mua VIP: {uid}_{số thứ tự}, yêu cầu trước xử lý xong mới gửi được yêu cầu sau. Ảnh bill để riêng, chỉ admin và người gửi xem. Admin duyệt hoặc từ chối đúng một lần
+    match /yeucau/{b} {
+      allow read: if laAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid && !exists(/databases/$(db)/documents/xoa/$(request.auth.uid))
+        && request.resource.data.keys().hasOnly(['uid', 'n', 'ten', 'lop', 'goi', 'th', 'tt', 'hash', 'luc'])
+        && request.resource.data.n is int && request.resource.data.n >= 1 && b == request.auth.uid + '_' + string(request.resource.data.n)
+        && (request.resource.data.n == 1 || get(/databases/$(db)/documents/yeucau/$(request.auth.uid + '_' + string(request.resource.data.n - 1))).data.tt != 'cho')
+        && request.resource.data.goi in ['toan', 'van', 'hai'] && request.resource.data.th in [1, 3, 6, 12] && request.resource.data.tt == 'cho' && request.resource.data.luc == request.time
+        && request.resource.data.ten is string && request.resource.data.ten.size() <= 40 && request.resource.data.lop is string && request.resource.data.lop.size() <= 20
+        && request.resource.data.hash is string && request.resource.data.hash.size() <= 64 && existsAfter(/databases/$(db)/documents/yeucauanh/$(b));
+      allow update: if laAdmin() && resource.data.tt == 'cho' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tt', 'ly', 'xuLy']) && request.resource.data.tt in ['duyet', 'tuchoi'];
+      allow delete: if laAdmin() || dangXoa(resource.data.uid);
+    }
+    match /yeucauanh/{b} {
+      allow read: if laAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid && request.resource.data.keys().hasOnly(['uid', 'anh'])
+        && request.resource.data.anh is string && request.resource.data.anh.size() <= 600000 && request.resource.data.anh[0:23] == 'data:image/jpeg;base64,'
+        && !exists(/databases/$(db)/documents/yeucau/$(b)) && getAfter(/databases/$(db)/documents/yeucau/$(b)).data.uid == request.auth.uid;
+      allow delete: if laAdmin() || dangXoa(resource.data.uid);
+    }
+    // Tài khoản nhận tiền: admin điền, ai đăng nhập cũng xem được
+    match /cauhinh/{c} {
+      allow get: if request.auth != null;
+      allow create, update: if laAdmin() && request.resource.data.keys().hasOnly(['nh', 'stk', 'chu', 'qr']) && request.resource.data.nh.size() <= 60 && request.resource.data.stk.size() <= 30 && request.resource.data.chu.size() <= 60 && request.resource.data.qr.size() <= 300000;
+    }
     // Bài văn nhờ chấm: tên document là {uid}_{số thứ tự}, số thứ tự không vượt số bài đã mua. Học sinh gửi rồi không sửa; thầy cô của lớp và admin chấm
     match /baivan/{b} {
       function goiVan() { return get(/databases/$(db)/documents/vip/$(request.auth.uid)).data; }

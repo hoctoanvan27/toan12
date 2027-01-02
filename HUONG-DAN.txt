@@ -22,7 +22,9 @@ TRANG RIÊNG TỪNG BÀI CHO GOOGLE
 
 GÓI VIP
 - Giá, số đề miễn phí mỗi tuần và số bài Văn được chấm nằm ở dòng GOI trong js/cau-hinh.js. Sửa xong thì tăng số ?v= của cau-hinh.js trong index.html (có 4 chỗ). Đặt de: 0 là bỏ giới hạn đề.
-- Mở VIP Toán: đăng nhập tài khoản quản trị, vào Trang quản trị, mục Tài khoản, tìm theo mã 6 ký tự học sinh gửi qua Zalo, chọn thời hạn rồi bấm Mở VIP Toán. Hết hạn thì tự khóa lại.
+- Học sinh chuyển khoản, gửi ảnh bill ở trang VIP. Bạn vào Trang quản trị, mục Duyệt VIP, xem tiền về trong ứng dụng ngân hàng rồi bấm duyệt, VIP tự mở.
+- Tài khoản nhận tiền điền ở cuối trang Duyệt VIP.
+- Mở VIP Toán bằng tay: đăng nhập tài khoản quản trị, vào Trang quản trị, mục Tài khoản, tìm theo mã 6 ký tự học sinh gửi qua Zalo, chọn thời hạn rồi bấm Mở VIP Toán. Hết hạn thì tự khóa lại.
 - Mở VIP Văn: cũng ở trang đó, phần VIP Văn, chọn số tháng rồi bấm Mở VIP Văn. Mỗi tháng được 4 bài, luật Firebase tự chặn khi gửi quá số bài.
 - Chấm bài: Trang quản trị, mục Bài văn. Thầy cô chỉ thấy bài của học sinh lớp mình, quản trị thấy hết.
 - Không tính vào số đề miễn phí: làm lại đề cũ, bài thầy cô giao, phòng thi đấu. Thầy cô và quản trị không bị giới hạn.

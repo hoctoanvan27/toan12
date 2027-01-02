@@ -1,6 +1,6 @@
 // Tách môn: trang chọn môn, thanh đổi môn, menu riêng cho Toán và Văn. Trang dùng chung (tài khoản, VIP, góp ý) giữ môn vừa học.
 const MON = (() => {
-  const $ = s => document.querySelector(s), K = 'toan12-mon', CHUNG = ['tai-khoan', 'dang-ky', 'vip', 'gop-y', 'lop-hoc', 'thay-co', 'quan-tri', 'vao-lop', 'cach-dung'];
+  const $ = s => document.querySelector(s), K = 'toan12-mon', CHUNG = ['tai-khoan', 'dang-ky', 'vip', 'duyet-vip', 'gop-y', 'lop-hoc', 'thay-co', 'quan-tri', 'vao-lop', 'cach-dung'];
   let nay = ''; try { nay = localStorage.getItem(K) || ''; } catch { }
   const lopNho = () => { try { const n = +localStorage.getItem('toan-lop'); return LOPS.includes(n) ? n : LOPT; } catch { return LOPT; } }; // lớp Toán mở gần nhất
   const dat = (a, b) => {
